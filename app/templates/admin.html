@@ -1,0 +1,26 @@
+{% extends 'base.html' %}{% block title %}Admin{% endblock %}
+{% block content %}
+<h4 class="mb-3">Admin dashboard</h4>
+<div class="row g-3 mb-4">
+  {% for label, key, icon in [('Users','users','people'),('Invoices','invoices','file-earmark-text'),('Documents','documents','folder'),('Chat messages','messages','chat-dots')] %}
+  <div class="col-6 col-lg-3"><div class="card stat p-3"><div class="stat-icon"><i class="bi bi-{{ icon }}"></i></div>
+    <div class="text-muted small">{{ label }}</div><div class="fs-3 fw-semibold">{{ totals[key] }}</div></div></div>
+  {% endfor %}
+</div>
+<div class="card p-3"><h6>Users</h6>
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Invoices</th><th>Docs</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+  <tbody>{% for r in rows %}{% set u = r.user %}
+  <tr><td>{{ u.name }}</td><td>{{ u.email }}</td>
+    <td><span class="badge text-bg-{{ 'primary' if u.is_admin else 'secondary' }}">{{ u.role }}</span></td>
+    <td>{{ r.invoices }}</td><td>{{ r.documents }}</td>
+    <td><span class="badge text-bg-{{ 'success' if u.is_active else 'danger' }}">{{ 'Active' if u.is_active else 'Disabled' }}</span></td>
+    <td class="text-end text-nowrap">
+      {% if u.id != current_user.id %}
+      {% for act, label, cls in [('role','Toggle admin','outline-primary'),('toggle','Enable/Disable','outline-secondary'),('delete','Delete','outline-danger')] %}
+      <form class="d-inline" method="post" action="{{ url_for('main.admin_user_action', uid=u.id, action=act) }}"
+            {% if act == 'delete' %}onsubmit="return confirm('Delete this user and ALL their data?')"{% endif %}>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-{{ cls }}">{{ label }}</button></form>
+      {% endfor %}{% else %}<span class="text-muted small">you</span>{% endif %}
+    </td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

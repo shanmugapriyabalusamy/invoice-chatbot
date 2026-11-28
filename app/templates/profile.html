@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block title %}Profile{% endblock %}
+{% block content %}
+<h4 class="mb-3">My profile</h4>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card p-3 h-100"><h6>Account</h6>
+    <p class="text-muted small mb-2">{{ current_user.email }} · role: <span class="badge text-bg-secondary">{{ current_user.role }}</span> · joined {{ current_user.created_at.strftime('%d %b %Y') }}</p>
+    <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="name">
+      <label class="form-label">Name</label><input name="name" class="form-control mb-3" value="{{ current_user.name }}" required>
+      <button class="btn btn-primary">Save</button></form></div></div>
+  <div class="col-lg-6"><div class="card p-3 h-100"><h6>Change password</h6>
+    <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="password">
+      <input type="password" name="current_password" class="form-control mb-2" placeholder="Current password" required>
+      <input type="password" name="new_password" class="form-control mb-2" placeholder="New password" required>
+      <input type="password" name="confirm" class="form-control mb-3" placeholder="Confirm new password" required>
+      <button class="btn btn-outline-primary">Update password</button></form></div></div>
+</div>
+{% endblock %}

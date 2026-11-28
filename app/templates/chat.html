@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block title %}AI Chatbot{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+  <div><h4 class="mb-0">AI Invoice Assistant</h4>
+    <div class="text-muted small">Answers come from your invoice database and uploaded documents. <span id="docBadge"></span></div></div>
+  <div class="btn-group btn-group-sm">
+    <button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-download"></i> Export chat</button>
+    <ul class="dropdown-menu"><li><a class="dropdown-item" href="/api/chat/export?format=txt">Text (.txt)</a></li>
+      <li><a class="dropdown-item" href="/api/chat/export?format=docx">Word (.docx)</a></li></ul>
+    <button class="btn btn-outline-danger" id="clearBtn"><i class="bi bi-trash"></i> Clear chat</button>
+  </div>
+</div>
+<div class="card chat-card">
+  <div id="messages" class="chat-messages"></div>
+  <div class="p-2 border-top"><div id="suggestions" class="suggestions mb-2"></div>
+    <form id="chatForm" class="d-flex gap-2"><input id="chatInput" class="form-control" autocomplete="off" maxlength="1000" placeholder="Ask about your invoices, e.g. “Show my unpaid invoices”">
+      <button class="btn btn-primary" id="sendBtn"><i class="bi bi-send"></i></button></form></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/chat.js') }}"></script>{% endblock %}

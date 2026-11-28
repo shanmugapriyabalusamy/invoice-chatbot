@@ -1,0 +1,32 @@
+{% extends 'base.html' %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div><h4 class="mb-0">Welcome back, {{ current_user.name.split()[0] }}</h4><div class="text-muted small">Your invoices and documents at a glance</div></div>
+  <a href="{{ url_for('main.documents') }}" class="btn btn-primary btn-sm"><i class="bi bi-cloud-upload"></i> Upload document</a>
+</div>
+<div class="row g-3 mb-3" id="cards">
+  {% for id, label, icon, color in [
+    ('total_invoices','Total invoices','file-earmark-text','indigo'),('revenue','Total revenue','graph-up-arrow','green'),
+    ('expenses','Total expenses','wallet2','amber'),('pending_amount','Pending payments','hourglass-split','orange'),
+    ('paid','Paid invoices','check-circle','teal'),('overdue','Overdue invoices','exclamation-triangle','red'),
+    ('documents','Uploaded documents','folder2-open','blue'),('gst_net','Net GST payable','percent','violet')] %}
+  <div class="col-6 col-md-4 col-xl-3"><div class="card stat p-3 c-{{ color }}">
+    <div class="stat-icon"><i class="bi bi-{{ icon }}"></i></div>
+    <div class="text-muted small">{{ label }}</div><div class="fs-4 fw-semibold" id="card-{{ id }}">…</div></div></div>
+  {% endfor %}
+</div>
+<div id="emptyHint" class="alert alert-info d-none">No invoices yet. <a href="{{ url_for('main.documents') }}">Upload a document</a> or <a href="{{ url_for('main.invoices') }}?new=1">create an invoice</a> to see your analytics.</div>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card p-3"><h6>Monthly sales</h6><div class="chart-box"><canvas id="chSales"></canvas></div></div></div>
+  <div class="col-lg-6"><div class="card p-3"><h6>Monthly expenses</h6><div class="chart-box"><canvas id="chExpenses"></canvas></div></div></div>
+  <div class="col-lg-6"><div class="card p-3"><h6>Revenue trend (cumulative)</h6><div class="chart-box"><canvas id="chTrend"></canvas></div></div></div>
+  <div class="col-lg-6"><div class="card p-3"><h6>GST summary (collected vs paid)</h6><div class="chart-box"><canvas id="chGst"></canvas></div></div></div>
+  <div class="col-md-6 col-lg-4"><div class="card p-3"><h6>Paid vs unpaid (amount)</h6><div class="chart-box"><canvas id="chPaid"></canvas></div></div></div>
+  <div class="col-md-6 col-lg-4"><div class="card p-3"><h6>Invoice status</h6><div class="chart-box"><canvas id="chStatus"></canvas></div></div></div>
+  <div class="col-lg-4"><div class="card p-3"><h6>Top customers</h6><div class="chart-box"><canvas id="chCust"></canvas></div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

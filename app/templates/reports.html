@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block title %}Reports{% endblock %}
+{% block content %}
+<h4 class="mb-3">Reports</h4>
+<div class="card p-3 mb-3"><h6>Filters (optional)</h6><div class="row g-2">
+  <div class="col-md-3"><label class="form-label small">From date</label><input type="date" id="r_from" class="form-control"></div>
+  <div class="col-md-3"><label class="form-label small">To date</label><input type="date" id="r_to" class="form-control"></div>
+  <div class="col-md-3"><label class="form-label small">Type</label><select id="r_type" class="form-select"><option value="">Sales &amp; expense</option><option value="sales">Sales only</option><option value="expense">Expenses only</option></select></div></div></div>
+<div class="row g-3">
+  {% for fmt, title, icon, desc in [('xlsx','Excel workbook','file-earmark-excel','Summary, invoices, line items, monthly &amp; GST sheets, top customers'),
+     ('docx','Word report','file-earmark-word','Formatted summary with monthly table and invoice list'),
+     ('pdf','PDF report','file-earmark-pdf','Print-ready summary and invoice list')] %}
+  <div class="col-md-4"><div class="card p-3 h-100 text-center"><i class="bi bi-{{ icon }} fs-1 text-primary"></i>
+    <h6>{{ title }}</h6><p class="small text-muted">{{ desc|safe }}</p>
+    <a class="btn btn-primary mt-auto report-link" data-fmt="{{ fmt }}" href="/api/reports/{{ fmt }}"><i class="bi bi-download"></i> Download</a></div></div>
+  {% endfor %}
+</div>
+<p class="text-muted small mt-3">Single invoice PDFs are available from the Invoices page. You can also ask the chatbot: “Download invoice INV-001 as PDF”.</p>
+{% endblock %}
+{% block scripts %}<script>
+function upd(){const p=new URLSearchParams();['from','to','type'].forEach(k=>{const v=document.getElementById('r_'+k).value;if(v)p.set(k,v)});
+ document.querySelectorAll('.report-link').forEach(a=>a.href='/api/reports/'+a.dataset.fmt+(p.toString()?'?'+p:''));}
+['r_from','r_to','r_type'].forEach(id=>document.getElementById(id).addEventListener('change',upd));
+</script>{% endblock %}

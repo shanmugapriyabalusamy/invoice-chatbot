@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block title %}Register{% endblock %}
+{% block auth %}
+<form method="post" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="mb-3"><label class="form-label">Full name</label><input name="name" class="form-control" required autofocus></div>
+  <div class="mb-3"><label class="form-label">Email</label><input type="email" name="email" class="form-control" required></div>
+  <div class="mb-3"><label class="form-label">Password</label><input type="password" name="password" class="form-control" required>
+    <div class="form-text">At least 8 characters, with letters and numbers.</div></div>
+  <div class="mb-3"><label class="form-label">Confirm password</label><input type="password" name="confirm" class="form-control" required></div>
+  <button class="btn btn-primary w-100">Create account</button>
+</form>
+<p class="text-center small mt-3 mb-0">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+{% endblock %}
